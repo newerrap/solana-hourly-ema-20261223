@@ -47,13 +47,13 @@ const RET_WINDOW = 24; // 1-day rolling window for the volatility estimate
 const BASE_VOL = 0.01; // 1% mean-abs-return reference point for the vol scaler
 const RISK_BUDGET_BPS = 1500n; // target notional per fresh entry, pre-vol-scaling, pre-caps
 const ENTRY_STOP_BPS = 600n; // hard stop: 6% below cost (cut losers fast in a choppy/declining tape)
-const PROFIT_LOCK_BPS = 400n; // trailing arms once up 4% from cost
+const PROFIT_LOCK_BPS = 150n; // trailing arms once up 1.5% from cost: this tape's hourly p95 move is under 0.9%, so rallies rarely reach 4% before reversing — lock gains sooner or they give everything back
 const TRAIL_BPS = 500n; // trailing stop: 5% below the post-entry peak close
 const DD_HALT_BPS = 1500n; // de-risk: flatten + pause entries at 15% drawdown from equity peak
 const DD_RESUME_BPS = 800n; // resume entries once drawdown recovers under 8%
 const MAX_CONCURRENT = 5; // never hold more than 5 of the 7 symbols at once
 const ORDER_SLIPPAGE_BPS = 120; // 1.2% max slippage cap on every order
-const MIN_TREND_GAP_BPS = 15; // entries need EMA_FAST - EMA_SLOW >= 0.15% of price (rejects only the weakest crosses)
+const MIN_TREND_GAP_BPS = 40; // entries need EMA_FAST - EMA_SLOW >= 0.40% of price: raised from 0.15% after testing showed the looser filter fired on noisy upticks inside this declining tape and produced a 0% win rate over 15 trades
 const HYSTERESIS_GAP_BPS = -10; // exit only once the gap falls to -0.1% of price (avoids first-tick flip-flop)
 
 // ---------------------------------------------------------------- per-symbol trend + vol state
